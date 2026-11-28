@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/formatters/html"
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters/html"
+	"github.com/alecthomas/chroma/v3/styles"
 	bf "github.com/russross/blackfriday/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -37,9 +37,9 @@ func ExampleExtend() {
 
 func TestStyle(t *testing.T) {
 	var r *Renderer
-	for k, v := range styles.Registry {
+	for _, k := range styles.Names() {
 		r = NewRenderer(Style(k))
-		assert.Equal(t, r.Style, v, "Style should match")
+		assert.Equal(t, r.Style, styles.Get(k), "Style should match")
 	}
 	for _, v := range []string{"♥", "inexistent", "fallback!"} {
 		r = NewRenderer(Style(v))
@@ -58,7 +58,7 @@ func ExampleStyle() {
 
 func TestChromaStyle(t *testing.T) {
 	var r *Renderer
-	for _, v := range styles.Registry {
+	for _, v := range styles.All() {
 		r = NewRenderer(ChromaStyle(v))
 		assert.Equal(t, r.Style, v, "Style should match")
 	}

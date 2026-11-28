@@ -5,10 +5,10 @@ package bfchroma
 import (
 	"io"
 
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/formatters/html"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters/html"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 	bf "github.com/russross/blackfriday/v2"
 )
 
@@ -93,7 +93,7 @@ func (r *Renderer) RenderWithChroma(w io.Writer, text []byte, data bf.CodeBlockD
 	}
 
 	// Tokenize the code
-	iterator, err := lexer.Tokenise(nil, string(text))
+	iterator, err := lexer.Tokenise(string(text))
 	if err != nil {
 		return err
 	}

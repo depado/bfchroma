@@ -18,7 +18,7 @@ This project requires and uses the `v2` version of
 [Blackfriday](https://github.com/russross/blackfriday/tree/v2).
 
 ```
-$ go get github.com/Depado/bfchroma/v2
+$ go get github.com/Depado/bfchroma/v3
 ```
 
 ## Features
@@ -98,7 +98,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/Depado/bfchroma/v2"
+	"github.com/Depado/bfchroma/v3"
 
 	bf "github.com/russross/blackfriday/v2"
 )
@@ -136,9 +136,9 @@ extensions and flags.
 package main
 
 import (
-	"github.com/Depado/bfchroma/v2"
+	"github.com/Depado/bfchroma/v3"
 
-	"github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/alecthomas/chroma/v3/formatters/html"
 	bf "github.com/russross/blackfriday/v2"
 )
 

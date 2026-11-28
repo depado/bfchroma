@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/Depado/bfchroma"
-	"github.com/alecthomas/chroma/v2/formatters/html"
+	"github.com/Depado/bfchroma/v3"
+	"github.com/alecthomas/chroma/v3/formatters/html"
 
 	bf "github.com/russross/blackfriday/v2"
 )
